@@ -1,10 +1,26 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { resolve } from 'path'
+import { copyFileSync, existsSync, mkdirSync } from 'fs'
+
+function copyDemoPlugin() {
+  return {
+    name: 'copy-demo',
+    closeBundle() {
+      const distDir = resolve(__dirname, 'dist')
+      if (!existsSync(distDir)) mkdirSync(distDir, { recursive: true })
+      const src = resolve(__dirname, 'public/demo.html')
+      if (existsSync(src)) {
+        copyFileSync(src, resolve(distDir, 'index.html'))
+      }
+    }
+  }
+}
 
 export default defineConfig(({ command }) => {
   if (command === 'build') {
     return {
-      plugins: [react()],
+      plugins: [react(), copyDemoPlugin()],
       build: {
         lib: {
           entry: 'src/widget.jsx',

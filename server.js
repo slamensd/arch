@@ -21,6 +21,11 @@ app.use((req, res, next) => {
 
 app.use('/dist', express.static(path.join(__dirname, 'dist')));
 
+app.get('/daikin-architecture.js', (req, res) => {
+  res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'dist', 'daikin-architecture.js'));
+});
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'demo.html'));
 });
