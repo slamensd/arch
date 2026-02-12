@@ -63,8 +63,23 @@ if (typeof window !== 'undefined' && !window.__DAIKIN_ARCH_LOADED__) {
     window.__DAIKIN_ARCH_LOADED__ = false;
   }
 
-  function tryAutoMount() {
+  function ensureContainer() {
     var target = document.getElementById('daikin-architecture');
+    if (!target) {
+      var currentScript = document.currentScript;
+      if (currentScript && currentScript.parentNode) {
+        target = document.createElement('div');
+        target.id = 'daikin-architecture';
+        target.style.width = '100%';
+        target.style.height = '700px';
+        currentScript.parentNode.insertBefore(target, currentScript);
+      }
+    }
+    return target;
+  }
+
+  function tryAutoMount() {
+    var target = ensureContainer();
     if (target && !_roots.has(target)) {
       mount(target);
     }
