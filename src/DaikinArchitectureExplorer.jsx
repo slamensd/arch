@@ -368,7 +368,7 @@ export default function DaikinArchitectureExplorer() {
   const detailItem = selectedNode || selectedEdge;
 
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', background: colors.background, fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: colors.background, fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <div style={{ background: colors.headerBg, color: 'white', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <h1 style={{ fontSize: '18px', fontWeight: 600, margin: 0 }}>Daikin Applied - Digital Experience Architecture</h1>
