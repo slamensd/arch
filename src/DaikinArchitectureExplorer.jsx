@@ -337,7 +337,8 @@ export default function DaikinArchitectureExplorer() {
   };
 
   const handleMouseDown = (e) => {
-    if (e.target.closest('.interactive')) return;
+    const interactive = e.target.closest('[data-interactive]');
+    if (interactive) return;
     setIsPanning(true);
     setPanStart({ x: e.clientX - transform.x, y: e.clientY - transform.y });
   };
@@ -460,7 +461,7 @@ export default function DaikinArchitectureExplorer() {
                 const highlighted = isHighlighted(edge.id, 'edge');
                 const edgeColor = edgeColors[edge.type] || colors.edgeDefault;
                 return (
-                  <g key={edge.id} className="interactive" style={{ cursor: 'pointer' }} onClick={() => handleEdgeClick(edge)}>
+                  <g key={edge.id} data-interactive="true" style={{ cursor: 'pointer' }} onClick={() => handleEdgeClick(edge)}>
                     <path
                       d={getEdgePath(sourceNode, targetNode)}
                       fill="none"
@@ -498,7 +499,7 @@ export default function DaikinArchitectureExplorer() {
                 return (
                   <g
                     key={node.id}
-                    className="interactive"
+                    data-interactive="true"
                     style={{ cursor: 'pointer' }}
                     onClick={() => handleNodeClick(node)}
                     opacity={highlighted ? 1 : 0.25}
